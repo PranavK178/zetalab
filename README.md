@@ -1,45 +1,107 @@
+
 # ZetaLab
 
-An offline-first, adaptive mental arithmetic trainer inspired by the two-minute game [Arithmetic Zetamac](https://arithmetic.zetamac.com/). Built with vanilla JavaScript, HTML and CSS. No backend, API keys or build step required.
+**An adaptive mental arithmetic training platform built to improve speed, accuracy, and long-term recall.**
+
+ZetaLab is an offline-first mental arithmetic trainer inspired by [Arithmetic Zetamac](https://arithmetic.zetamac.com/). Unlike traditional arithmetic drills that emphasize repetition and raw scores, ZetaLab uses individual performance data to identify weaknesses, personalize practice, and track improvement over time.
+
+Built entirely with vanilla JavaScript, HTML, and CSS, ZetaLab runs locally in the browser without a backend, external dependencies, or API keys.
 
 ## Features
 
-- Unbiased two-minute benchmarks with automatic answer submission.
-- Daily training: cold retention check, recall tutor, strategy lab, mixed transfer and classic benchmark.
-- Adaptive selection of multiplication/division fact families using response times and error signals.
-- Explicit study, corrective feedback, spaced reviews and self-reported recall versus calculation.
-- Analytics for benchmark progress, latency, retention, transfer and mastery.
-- Browser-local progress with JSON import and export.
+### Benchmarking
+- Standard two-minute arithmetic benchmarks with automatic answer submission.
+- Unbiased problem generation for consistent performance measurement.
+- Historical tracking of scores, response times, and accuracy.
 
-## Run locally
+### Adaptive Training
+- Personalized practice based on response latency, mistakes, and retention.
+- Dynamic selection of multiplication and division fact families.
+- Corrective feedback, spaced reviews, and targeted recall exercises.
+- Distinction between self-reported direct recall and calculation.
 
-Open `index.html` in a browser or run a local web server from this directory:
+### Structured Daily Practice
+- **Cold Retention Check:** Evaluate retention before reviewing material.
+- **Recall Tutor:** Strengthen weaker arithmetic facts through targeted retrieval practice.
+- **Strategy Lab:** Develop more efficient approaches to mental calculations.
+- **Mixed Transfer:** Apply practiced skills across varied problems.
+- **Classic Benchmark:** Measure performance under standard timed conditions.
 
-```sh
+### Performance Analytics
+- Benchmark performance and longitudinal progress.
+- Response latency and arithmetic accuracy.
+- Retention, transfer, and estimated fact mastery.
+
+### Privacy and Portability
+- Browser-local data storage.
+- JSON import and export for backups and migration.
+- No accounts, server-side storage, or external services required.
+
+## Technical Overview
+
+| Component | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Persistence | Browser Local Storage |
+| Data Portability | JSON |
+| Testing | Node.js Test Runner |
+| Deployment | Static Hosting / GitHub Pages |
+
+## Getting Started
+
+No installation or build step is required.
+
+Open `index.html` directly in your browser or start a local development server:
+
+```bash
 python3 -m http.server 8765
 ```
 
-Visit `http://localhost:8765`. Use the same origin and browser profile to retain local progress.
+Navigate to:
 
-## Deploy to GitHub Pages
+```text
+http://localhost:8765
+```
 
-In the GitHub repository, go to Settings → Pages and select Deploy from a branch, `main`, `/ (root)`. The app is static. Progress stays in each visitor's own browser, not in this repository. Export from the old version and import into the deployed copy to migrate your own progress.
+Training progress persists locally when using the same browser profile and origin.
 
-## Learning approach and limitations
+## Learning Methodology
 
-The tutor uses retrieval practice, corrective feedback, spaced practice and successive relearning. Its timing thresholds, fact-selection heuristics and mastery rules are experimental adaptations, not validated guarantees of competitive score improvement. Response latency includes reading and typing; self-reported recall is not an objective measure of memory retrieval.
+ZetaLab's training system draws on established principles from cognitive and learning science:
 
-This project is independently developed and is not affiliated with the original Zetamac game. The current public version is a privacy-cleaned adaptation of the original personal trainer. It starts with empty training history.
+- **Retrieval practice:** Strengthening memory through active recall.
+- **Spaced practice:** Revisiting material across time to support retention.
+- **Corrective feedback:** Addressing errors before they become reinforced.
+- **Successive relearning:** Reinforcing previously learned material through repeated successful retrieval.
+- **Adaptive practice:** Prioritizing weaker arithmetic facts using individual performance signals.
 
-## Development checks
+The goal is to move beyond repetitive drilling toward a more personalized and measurable training experience.
 
-Run with Node.js 20 or newer:
+ZetaLab's specific timing thresholds, scheduling heuristics, and mastery criteria are experimental adaptations of these principles. They have not been independently validated as guarantees of competitive arithmetic performance improvement.
 
-```sh
+Response latency includes reading and typing time, and self-reported recall is a subjective measure.
+
+## Testing and Validation
+
+With Node.js 20 or newer installed, run:
+
+```bash
 node scripts/validate.mjs
 node --test tests/core.test.mjs
 ```
 
-The tests execute the app's actual domain logic in an isolated storage/DOM harness. Browser interaction, accessibility, and long-term training outcomes require separate validation.
+Tests execute the application's domain logic using an isolated storage and DOM harness. Full browser interaction, accessibility, and long-term training effectiveness require separate validation.
 
-Commit history was reconstructed from four archived privacy-cleaned versions plus packaging, documentation, and validation work; its dates are staged and are not a record of actual work times.
+## Deployment
+
+ZetaLab can be hosted on GitHub Pages or any static hosting service.
+
+For GitHub Pages, navigate to **Settings → Pages**, select **Deploy from a branch**, and configure the `main` branch with `/ (root)` as the source.
+
+To migrate existing training progress, export your data from the previous instance and import it into the deployed application.
+
+## Project Background
+
+ZetaLab originated as a personal tool for improving mental arithmetic performance through data-driven, adaptive practice.
+
+ZetaLab is an independently developed project and is not affiliated with Arithmetic Zetamac.
